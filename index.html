@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome</title>
+    <meta
+      name="description"
+      content="UAD Viewer is a free Chrome extension to open, read and edit UAD 2.6 and UAD 3.6 appraisal XML files. View embedded photos, export a PDF report, and save back to either format."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://spuds0588.github.io/uad-viewer/" />
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="apple-touch-icon" href="icons/icon128.png" />
+    <link rel="stylesheet" href="site.css" />
+    <meta name="theme-color" content="#1d5b86" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="UAD Viewer" />
+    <meta property="og:title" content="UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome" />
+    <meta
+      property="og:description"
+      content="Open, read and edit UAD 2.6 and UAD 3.6 appraisal XML in your browser. View embedded photos, export a PDF, and save back to either format."
+    />
+    <meta property="og:url" content="https://spuds0588.github.io/uad-viewer/" />
+    <meta property="og:image" content="https://spuds0588.github.io/uad-viewer/screenshots/site-report-light.png" />
+    <meta property="og:image:alt" content="UAD Viewer showing a UAD 3.6 appraisal report with editable fields" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome" />
+    <meta
+      name="twitter:description"
+      content="Open, read and edit UAD 2.6 and UAD 3.6 appraisal XML in your browser. Free and open source."
+    />
+    <meta name="twitter:image" content="https://spuds0588.github.io/uad-viewer/screenshots/site-report-light.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://spuds0588.github.io/uad-viewer/#app",
+            "name": "UAD Viewer",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Appraisal software",
+            "operatingSystem": "Chrome on Windows, macOS, Linux and ChromeOS",
+            "browserRequirements": "Requires Google Chrome 110 or later",
+            "url": "https://spuds0588.github.io/uad-viewer/",
+            "downloadUrl": "https://github.com/Spuds0588/uad-viewer",
+            "softwareVersion": "1.2.0",
+            "license": "https://opensource.org/license/mit",
+            "isAccessibleForFree": true,
+            "description": "A free Chrome extension that opens, reads and edits UAD 2.6 and UAD 3.6 appraisal XML files, shows embedded photos and documents, and saves back to UAD 2.6 or UAD 3.6.",
+            "featureList": [
+              "Open UAD 2.6 and UAD 3.6 appraisal XML files",
+              "Edit every mapped field and keep unmapped fields",
+              "View Base64 photos and documents",
+              "Save as UAD 2.6 or UAD 3.6 in one click",
+              "Export the report as a PDF",
+              "Dark mode",
+              "Works offline, files are not uploaded"
+            ],
+            "screenshot": "https://spuds0588.github.io/uad-viewer/screenshots/site-report-light.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "author": { "@type": "Person", "name": "Corey Burns" },
+            "publisher": { "@type": "Organization", "name": "UAD Viewer", "url": "https://github.com/Spuds0588/uad-viewer" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://spuds0588.github.io/uad-viewer/#website",
+            "url": "https://spuds0588.github.io/uad-viewer/",
+            "name": "UAD Viewer",
+            "inLanguage": "en",
+            "about": { "@id": "https://spuds0588.github.io/uad-viewer/#app" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://spuds0588.github.io/uad-viewer/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is UAD Viewer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "UAD Viewer is a free Chrome extension that opens, reads and edits UAD 2.6 and UAD 3.6 appraisal XML files, and saves them back to either format."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is UAD Viewer free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. UAD Viewer is free and open source under the MIT license."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does UAD Viewer upload my appraisal?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The XML file is read in the browser tab. The extension has no network code and sends nothing to a server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can UAD Viewer edit a UAD file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can edit every mapped field. Fields the viewer does not map are kept and written back when you save."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which file formats does UAD Viewer open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It opens UAD 3.6, UAD 2.6 and MISMO 3.3 to 3.5 files. It saves as UAD 3.6 or UAD 2.6."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export a PDF report?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The Save PDF button opens the Chrome print dialog. Choose Save as PDF to keep a copy of the full report."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does UAD Viewer work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The extension runs from local files and needs no internet connection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I open a .xml appraisal file in Chrome?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Turn on Allow access to file URLs for the extension. Set Chrome as the default app for .xml files. A double-click then opens the file in UAD Viewer. You can also drag the file onto the viewer page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the 1004, 1073, 1025 and 1004D forms supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes for UAD 2.6. The form picker covers 1004, 1073, 1025, 1004C, 1004MC and 1004D."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-head">
+      <a class="brand" href="./" aria-label="UAD Viewer home">
+        <img src="icons/icon32.png" alt="" width="30" height="30" />
+        <span>UAD Viewer</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#formats">Formats</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://github.com/Spuds0588/uad-viewer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Free Chrome extension for appraisers and AMC reviewers</p>
+          <h1>Open and edit UAD appraisal files in your browser</h1>
+          <p class="lead">
+            UAD Viewer reads UAD 2.6 and UAD 3.6 appraisal XML, shows every field in report order, and saves back to
+            either format in one click. No install of appraisal software. No upload.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary big" href="viewer.html">Try the viewer</a>
+            <a class="btn secondary big" href="https://github.com/Spuds0588/uad-viewer">Get it on GitHub</a>
+          </div>
+          <p class="hero-note">Free and open source · MIT license · Files stay on your computer</p>
+        </div>
+        <figure class="shot hero-shot">
+          <img
+            src="screenshots/site-report-light.png"
+            alt="UAD Viewer showing a UAD 3.6 appraisal with editable lender, appraiser and contract fields"
+            width="1280"
+            height="900"
+            loading="eager"
+          />
+        </figure>
+      </section>
+
+      <section id="features" class="section">
+        <h2>What you can do</h2>
+        <p class="section-lead">
+          The viewer follows the logic of the report, not the XML tree. Each section maps to a page of the appraisal.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <h3>Read and edit both UAD versions</h3>
+            <p>Open UAD 2.6 and UAD 3.6 files. Edit any mapped field and keep the fields the viewer does not map.</p>
+          </article>
+          <article class="card">
+            <h3>Save in one click</h3>
+            <p>Two buttons write a new file as UAD 3.6 or UAD 2.6. Ctrl+S saves in the format of the open file.</p>
+          </article>
+          <article class="card">
+            <h3>Find a field fast</h3>
+            <p>Search by field label or value. Ten numbered sections are in report order, with counts for comps and files.</p>
+          </article>
+          <article class="card">
+            <h3>See embedded photos</h3>
+            <p>Base64 images and documents show as thumbnails. View, open or save each file, or save all of them.</p>
+          </article>
+          <article class="card">
+            <h3>Export a PDF report</h3>
+            <p>Save PDF prints every section, open or closed, with a header that names the file, format and date.</p>
+          </article>
+          <article class="card">
+            <h3>Dark mode</h3>
+            <p>A sun and moon button switches the theme. The viewer follows your system theme first, then remembers your choice.</p>
+          </article>
+        </div>
+        <div class="shot-pair">
+          <figure class="shot">
+            <img
+              src="screenshots/site-report-dark.png"
+              alt="UAD Viewer in dark mode with a UAD 3.6 report"
+              width="1280"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>Dark mode</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="screenshots/site-start.png"
+              alt="UAD Viewer start screen with a large drop zone for XML files"
+              width="1280"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption>Drop a file, or pick one</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="install" class="section">
+        <h2>Install the extension</h2>
+        <p class="section-lead">
+          The Chrome Web Store listing is not live yet. Until then, load the extension from the repository. It takes
+          about two minutes.
+        </p>
+        <div class="install-grid">
+          <ol class="steps">
+            <li>
+              <h3>Get the files</h3>
+              <p>
+                Download the ZIP from
+                <a href="https://github.com/Spuds0588/uad-viewer">github.com/Spuds0588/uad-viewer</a>
+                and unpack it, or run <code>git clone</code>.
+              </p>
+            </li>
+            <li>
+              <h3>Load it in Chrome</h3>
+              <p>
+                Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, click
+                <strong>Load unpacked</strong> and pick the project folder.
+              </p>
+            </li>
+            <li>
+              <h3>Allow local files</h3>
+              <p>
+                On the extension card, open <strong>Details</strong> and turn on
+                <strong>Allow access to file URLs</strong>. The welcome page shows the same steps.
+              </p>
+            </li>
+            <li>
+              <h3>Make Chrome the default for .xml</h3>
+              <p>
+                Windows: right-click a file, Open with, Choose another app, Google Chrome, Always. macOS: right-click,
+                Get Info, Open with, Google Chrome, Change All. Linux: pick Chrome in the file manager's default app
+                settings.
+              </p>
+            </li>
+          </ol>
+          <figure class="shot">
+            <img
+              src="screenshots/site-welcome.png"
+              alt="UAD Viewer welcome page with steps to allow file access and set Chrome as the default XML app"
+              width="1100"
+              height="860"
+              loading="lazy"
+            />
+            <figcaption>The page that opens after install</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="formats" class="section">
+        <h2>Formats</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="visually-hidden">File formats UAD Viewer can open and save</caption>
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Open</th>
+                <th scope="col">Edit</th>
+                <th scope="col">Save</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">UAD 3.6</th>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">UAD 2.6 (1004, 1073, 1025, 1004C, 1004MC, 1004D)</th>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">MISMO 3.3 to 3.5</th>
+                <td>Yes</td>
+                <td>Yes</td>
+                <td>Save as UAD 3.6 or UAD 2.6</td>
+              </tr>
+              <tr>
+                <th scope="row">PDF report</th>
+                <td>—</td>
+                <td>—</td>
+                <td>Yes, through the print dialog</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          UAD 3.6 keeps documents as separate files. A 3.6 save leaves embedded 2.6 documents out of the XML, and the
+          viewer warns you before the save. Save as 2.6 to keep them inside the file.
+        </p>
+      </section>
+
+      <section id="privacy" class="section narrow">
+        <h2>Your files stay on your computer</h2>
+        <p>
+          The viewer parses the XML in the browser tab. The extension has no network code, no analytics and no accounts.
+          Nothing is uploaded, and the viewer works offline.
+        </p>
+      </section>
+
+      <section id="faq" class="section narrow">
+        <h2>Questions and answers</h2>
+        <dl class="faq">
+          <div>
+            <dt>What is UAD Viewer?</dt>
+            <dd>
+              UAD Viewer is a free Chrome extension that opens, reads and edits UAD 2.6 and UAD 3.6 appraisal XML files,
+              and saves them back to either format.
+            </dd>
+          </div>
+          <div>
+            <dt>Is UAD Viewer free?</dt>
+            <dd>Yes. UAD Viewer is free and open source under the MIT license.</dd>
+          </div>
+          <div>
+            <dt>Does UAD Viewer upload my appraisal?</dt>
+            <dd>
+              No. The XML file is read in the browser tab. The extension has no network code and sends nothing to a
+              server.
+            </dd>
+          </div>
+          <div>
+            <dt>Can UAD Viewer edit a UAD file?</dt>
+            <dd>
+              Yes. You can edit every mapped field. Fields the viewer does not map are kept and written back when you
+              save.
+            </dd>
+          </div>
+          <div>
+            <dt>Which file formats does UAD Viewer open?</dt>
+            <dd>It opens UAD 3.6, UAD 2.6 and MISMO 3.3 to 3.5 files. It saves as UAD 3.6 or UAD 2.6.</dd>
+          </div>
+          <div>
+            <dt>Can I export a PDF report?</dt>
+            <dd>
+              Yes. The Save PDF button opens the Chrome print dialog. Choose Save as PDF to keep a copy of the full
+              report.
+            </dd>
+          </div>
+          <div>
+            <dt>Does UAD Viewer work offline?</dt>
+            <dd>Yes. The extension runs from local files and needs no internet connection.</dd>
+          </div>
+          <div>
+            <dt>How do I open a .xml appraisal file in Chrome?</dt>
+            <dd>
+              Turn on Allow access to file URLs for the extension. Set Chrome as the default app for .xml files. A
+              double-click then opens the file in UAD Viewer. You can also drag the file onto the viewer page.
+            </dd>
+          </div>
+          <div>
+            <dt>Are the 1004, 1073, 1025 and 1004D forms supported?</dt>
+            <dd>Yes for UAD 2.6. The form picker covers 1004, 1073, 1025, 1004C, 1004MC and 1004D.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-brand">
+        <img src="icons/icon32.png" alt="" width="26" height="26" />
+        <span>UAD Viewer</span>
+      </div>
+      <p>
+        Built by Corey Burns. Source code on
+        <a href="https://github.com/Spuds0588/uad-viewer">GitHub</a>. Released under the
+        <a href="https://github.com/Spuds0588/uad-viewer/blob/main/LICENSE">MIT license</a>.
+      </p>
+      <p class="small">Not affiliated with Fannie Mae, Freddie Mac or MISMO.</p>
+    </footer>
+  </body>
+</html>

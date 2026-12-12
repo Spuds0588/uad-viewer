@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to UAD Viewer</title>
+    <link rel="icon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main class="welcome">
+      <header class="welcome-head">
+        <img src="icons/icon128.png" alt="" width="56" height="56" />
+        <div>
+          <h1>UAD Viewer is installed</h1>
+          <p>Two settings make double-click work. It takes about a minute.</p>
+        </div>
+      </header>
+
+      <section class="step">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <h2>Allow access to local files</h2>
+          <p>Chrome blocks local files for extensions until you allow them.</p>
+          <ol>
+            <li>Click the button below.</li>
+            <li>Find <strong>Allow access to file URLs</strong>.</li>
+            <li>Turn it on.</li>
+          </ol>
+          <div class="step-actions">
+            <button id="settingsBtn" type="button" class="btn primary">Open extension settings</button>
+            <span id="accessState" class="state" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="step">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <h2>Make Chrome the default app for .xml files</h2>
+          <p>Then a double-click opens the file in UAD Viewer.</p>
+          <ul class="os-list">
+            <li>
+              <strong>Windows</strong>
+              Right-click the file → Open with → Choose another app → Google Chrome → Always use this app.
+            </li>
+            <li>
+              <strong>macOS</strong>
+              Right-click the file → Get Info → Open with → Google Chrome → Change All.
+            </li>
+            <li>
+              <strong>Linux</strong>
+              Open the file properties, or the default applications settings, and pick Google Chrome for XML.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="step">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <h2>Open a UAD file</h2>
+          <p>Double-click a .xml file, or drag one onto the viewer.</p>
+          <div class="step-actions">
+            <a class="btn primary" href="viewer.html">Open the viewer</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="welcome-foot">
+        <p>UAD 2.6 and UAD 3.6 appraisals. Files stay on this computer and nothing is uploaded.</p>
+        <p class="small">Not affiliated with Fannie Mae, Freddie Mac or MISMO.</p>
+      </footer>
+    </main>
+
+    <script src="welcome.js"></script>
+  </body>
+</html>

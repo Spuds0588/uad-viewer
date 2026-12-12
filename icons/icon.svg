@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="UAD Viewer">
+  <rect width="128" height="128" rx="26" fill="#1d5b86" />
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 44 L22 64 L36 84" stroke-width="9" />
+    <path d="M92 44 L106 64 L92 84" stroke-width="9" />
+    <path d="M44 68 L64 50 L84 68" stroke-width="6.5" />
+    <path d="M51 65 V88 H77 V65" stroke-width="6.5" />
+    <path d="M61 88 V75 H67 V88" stroke-width="5" />
+  </g>
+</svg>
