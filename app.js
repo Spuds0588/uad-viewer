@@ -23,8 +23,9 @@ const els = {
   fileInput: document.getElementById('fileInput'),
   start: document.getElementById('start'),
   dropzone: document.getElementById('dropzone'),
-  chooseBtn: document.getElementById('chooseBtn'),
   startStatus: document.getElementById('startStatus'),
+  appbar: document.querySelector('.appbar'),
+  content: document.querySelector('.content'),
   setupCard: document.getElementById('setupCard'),
   settingsBtn: document.getElementById('settingsBtn'),
   workspace: document.getElementById('workspace'),
@@ -97,13 +98,18 @@ if (UadJS) {
   setStatus('The UAD library did not load. Reload this page.', true);
 }
 
+function syncAppbarHeight() {
+  const height = Math.round(els.appbar.getBoundingClientRect().height);
+  if (height) document.documentElement.style.setProperty('--appbar', `${height}px`);
+}
+
 function init() {
   els.fileInput.addEventListener('change', () => {
     const file = els.fileInput.files && els.fileInput.files[0];
     if (file) openFile(file);
     els.fileInput.value = '';
   });
-  els.chooseBtn.addEventListener('click', () => els.fileInput.click());
+  els.dropzone.addEventListener('click', () => els.fileInput.click());
   els.openBtn.addEventListener('click', () => els.fileInput.click());
   els.save26.addEventListener('click', () => save('2.6'));
   els.save36.addEventListener('click', () => save('3.6'));
@@ -158,6 +164,9 @@ function init() {
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
+  els.content.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', syncAppbarHeight);
+  syncAppbarHeight();
   window.addEventListener('dragenter', onDragEnter);
   window.addEventListener('dragover', (event) => event.preventDefault());
   window.addEventListener('dragleave', onDragLeave);
@@ -309,6 +318,8 @@ function openText(xml, fileName, fileUrl = '') {
   els.start.hidden = true;
   els.workspace.hidden = false;
   els.toolbar.hidden = false;
+  document.body.classList.add('is-viewing');
+  syncAppbarHeight();
   els.reportCard.hidden = true;
   els.reportCard.replaceChildren();
 
@@ -323,6 +334,7 @@ function openText(xml, fileName, fileUrl = '') {
   updateDirty();
   renderNav();
   renderSections();
+  els.content.scrollTop = 0;
   window.scrollTo({ top: 0 });
 
   // Links like viewer.html?fileUrl=…#section-attachments open on that section.
@@ -1167,7 +1179,8 @@ function onDragEnter(event) {
   event.preventDefault();
   dragDepth += 1;
   els.dropzone.classList.add('is-dragging');
-  els.dropOverlay.hidden = false;
+  // The start screen already is the drop target. Dim the page only over a report.
+  els.dropOverlay.hidden = !state.data;
 }
 
 function onDragLeave() {

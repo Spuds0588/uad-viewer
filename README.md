@@ -31,7 +31,7 @@ The welcome page that opens after install repeats steps 4 and 5 for each operati
 
 ## Use
 
-Open `viewer.html` from the toolbar button, drag a `.xml` file onto the page, or use **Choose a file**.
+Open `viewer.html` from the toolbar button, drag a `.xml` file onto the page, or click the drop zone to pick one.
 Edits stay in memory until you press **Save UAD 3.6** or **Save UAD 2.6**.
 
 A sample output is in [`screenshots/demo-report.pdf`](screenshots/demo-report.pdf).

@@ -349,42 +349,92 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 2px;
   width: 100%;
-  min-height: 380px;
-  padding: 40px 32px;
+  min-height: 400px;
+  padding: 48px 32px;
   border: 2px dashed var(--line-strong);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--card);
+  color: var(--ink);
+  font: inherit;
   text-align: center;
-  transition: border-color 0.15s, background 0.15s;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
-.dropzone.is-dragging {
+.dropzone:hover {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
 
-.drop-mark {
+.dropzone:hover .dz-icon,
+.dropzone:focus-visible .dz-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dropzone.is-dragging {
+  border-color: var(--accent);
+  border-style: solid;
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.dropzone.is-dragging .dz-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.dz-icon {
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 62px;
-  margin-bottom: 18px;
-  border-radius: 14px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.dropzone h2 {
-  margin-bottom: 20px;
-  font-size: 24px;
+.dz-icon svg {
+  width: 30px;
+  height: 30px;
 }
 
-.dropzone .small {
-  margin: 16px 0 0;
+.dz-title {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.dz-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dz-formats {
+  margin-top: 16px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dropzone .status {
+  max-width: 52ch;
+  margin-top: 12px;
 }
 
 .status {
@@ -442,6 +492,48 @@ main {
   align-items: start;
 }
 
+/* The report scrolls in its own area, so the bar and the rail stay put. */
+@media (min-width: 981px) {
+  body.is-viewing {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  body.is-viewing main {
+    height: calc(100dvh - var(--appbar));
+    max-width: none;
+    padding: 14px 20px 16px;
+    overflow: hidden;
+  }
+
+  body.is-viewing .workspace {
+    height: 100%;
+    align-items: stretch;
+  }
+
+  body.is-viewing .rail {
+    position: static;
+    height: 100%;
+    max-height: none;
+  }
+
+  body.is-viewing .content {
+    height: 100%;
+    padding-right: 4px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  body.is-viewing .form-section {
+    scroll-margin-top: 12px;
+  }
+
+  body.is-viewing .rail-foot {
+    margin-top: auto;
+  }
+}
+
 .workspace[hidden] {
   display: none;
 }
@@ -462,6 +554,7 @@ main {
 .rail-scroll {
   overflow-y: auto;
   min-height: 0;
+  overscroll-behavior: contain;
 }
 
 .rail-search {
@@ -1269,6 +1362,31 @@ textarea.control-input {
 }
 
 @media print {
+  body.is-viewing {
+    height: auto;
+    overflow: visible;
+  }
+
+  body.is-viewing main {
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  body.is-viewing .workspace {
+    height: auto;
+  }
+
+  body.is-viewing .content {
+    height: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  body.is-viewing .rail {
+    display: none;
+  }
+
   html,
   html[data-theme='dark'] {
     color-scheme: light;

@@ -65,13 +65,19 @@
 
     <main>
       <section id="start" class="start">
-        <div id="dropzone" class="dropzone">
-          <div class="drop-mark" aria-hidden="true">XML</div>
-          <h2>Drop a UAD file</h2>
-          <button id="chooseBtn" type="button" class="btn primary big">Choose a file</button>
-          <p class="small">UAD 2.6, UAD 3.6, MISMO 3.3–3.5</p>
-          <p id="startStatus" class="status" role="status" aria-live="polite"></p>
-        </div>
+        <button id="dropzone" class="dropzone" type="button">
+          <span class="dz-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 8v22" />
+              <path d="m15 21 9 9 9-9" />
+              <path d="M8 34v4a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-4" />
+            </svg>
+          </span>
+          <span class="dz-title">Drop a UAD file here</span>
+          <span class="dz-sub">or click to choose a file</span>
+          <span class="dz-formats">UAD 2.6 · UAD 3.6 · MISMO 3.3–3.5</span>
+          <span id="startStatus" class="status" role="status" aria-live="polite"></span>
+        </button>
         <section id="setupCard" class="setup" hidden>
           <span>Chrome cannot read local files.</span>
           <button id="settingsBtn" type="button" class="btn secondary small">Allow local files</button>
@@ -135,7 +141,7 @@
         </div>
         <div class="modal-body help-body">
           <h3>Open a file</h3>
-          <p>Click Choose a file, or drag a .xml file onto the page.</p>
+          <p>Click the big drop zone, or drag a .xml file onto the page.</p>
 
           <h3>Open files by double-click</h3>
           <p>Set Chrome as the default app for .xml files. Then double-click a file.</p>
