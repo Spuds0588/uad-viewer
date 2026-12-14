@@ -43,7 +43,7 @@ The Chrome Web Store listing is not live yet. Load the unpacked extension:
 
 1. Download this repository (Code → Download ZIP) and unpack it, or run `git clone`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the project folder.
+3. Click **Load unpacked** and pick the `extension` folder inside the project folder. That folder holds `manifest.json`.
 4. On the extension card, open **Details** and turn on **Allow access to file URLs**. The double-click way needs this.
 5. Make Chrome the default app for `.xml` files, so a double-click opens the viewer.
 
@@ -60,15 +60,19 @@ A sample output is in [`screenshots/demo-report.pdf`](screenshots/demo-report.pd
 
 | File | Purpose |
 | --- | --- |
-| `manifest.json` | MV3 manifest, permissions and icons |
-| `background.js` | Moves a local `.xml` file into the viewer, and opens the viewer from the toolbar |
-| `viewer.html`, `viewer.css`, `app.js` | The report viewer |
-| `fields.js` | Section and field map for the canonical UAD record |
-| `welcome.html`, `welcome.css`, `welcome.js` | First-run setup page |
+| `extension/` | Everything that ships to Chrome. This is the folder to load unpacked and to zip for the store |
+| `extension/manifest.json` | MV3 manifest, permissions and icons |
+| `extension/background.js` | Moves a local `.xml` file into the viewer, and opens the viewer from the toolbar |
+| `extension/viewer.html`, `extension/viewer.css`, `extension/app.js` | The report viewer |
+| `extension/theme.js` | Applies the saved light or dark theme before the first paint |
+| `extension/fields.js` | Section and field map for the canonical UAD record |
+| `extension/welcome.html`, `extension/welcome.css`, `extension/welcome.js` | First-run setup page |
+| `extension/vendor/uad.iife.js` | Bundled UAD.js library (MIT) that reads and writes the XML |
+| `extension/icons/` | Logo source and PNG icons |
 | `index.html`, `site.css` | Marketing and help page (GitHub Pages) |
-| `vendor/uad.iife.js` | Bundled UAD.js library (MIT) that reads and writes the XML |
-| `icons/` | Logo source and PNG icons |
 | `screenshots/` | Images used by the site |
+| `samples/` | Example UAD 3.6 file for reviewers |
+| `store/` | Store listing text and images |
 
 The viewer edits the UAD.js canonical record and lets the library write the XML, so no XML is built by hand.
 
@@ -82,7 +86,7 @@ To view the pages without the extension, serve the folder and open it:
 python3 -m http.server 9411 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:9411/>.
+Then open <http://127.0.0.1:9411/>, or <http://127.0.0.1:9411/extension/viewer.html> for the viewer on its own.
 
 ## License
 

@@ -217,4 +217,4 @@ The extension has no network code. No data leaves the browser.
 - Review usually takes 1 to 3 business days. You get an email at the verified address.
 - If it is rejected, the email names the policy. Most first rejections are about permission justification or the privacy policy. Fix the wording and resubmit.
 - Once it is live, put the store link in `README.md` and in the site's install section, and replace "Load unpacked" with the store button.
-- Later uploads: bump `version` in `manifest.json`, zip the same file list, upload the ZIP in the dashboard. Do not upload the CRX: the store builds it and signs it with their key.
+- Later uploads: bump `version` in `extension/manifest.json`, zip the contents of the `extension` folder so `manifest.json` sits at the top of the ZIP, upload the ZIP in the dashboard. Do not upload the CRX: the store builds it and signs it with their key.

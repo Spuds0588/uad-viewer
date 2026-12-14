@@ -4,3 +4,4 @@ _*.xml
 node_modules/
 keys/
 store/listing.html
+dist/
