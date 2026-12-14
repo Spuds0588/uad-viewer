@@ -5,14 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>UAD Viewer</title>
     <link rel="icon" href="icons/icon32.png" />
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="viewer.css" />
-    <script>
-      (function () {
-        var saved = localStorage.getItem('uad-theme');
-        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) document.documentElement.dataset.theme = 'dark';
-      })();
-    </script>
   </head>
   <body>
     <header class="appbar">
