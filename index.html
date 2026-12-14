@@ -6,7 +6,7 @@
     <title>UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome</title>
     <meta
       name="description"
-      content="UAD Viewer is a free Chrome extension to open, read and edit UAD 2.6 and UAD 3.6 appraisal XML files. View embedded photos, export a PDF report, and save back to either format."
+      content="UAD Viewer opens UAD 2.6 and 3.6 appraisal XML in Chrome. Make Chrome your default .xml app and double-click any file, or click the icon and drop one in. Free and open source."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://spuds0588.github.io/uad-viewer/" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome" />
     <meta
       property="og:description"
-      content="Open, read and edit UAD 2.6 and UAD 3.6 appraisal XML in your browser. View embedded photos, export a PDF, and save back to either format."
+      content="Make Chrome the default app for UAD .xml files and open appraisals with a double-click. Or click the toolbar icon and drop a file in. Edit any field, save back to UAD 2.6 or 3.6."
     />
     <meta property="og:url" content="https://spuds0588.github.io/uad-viewer/" />
     <meta property="og:image" content="https://spuds0588.github.io/uad-viewer/screenshots/site-report-light.png" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="UAD Viewer: free UAD 2.6 and 3.6 XML viewer for Chrome" />
     <meta
       name="twitter:description"
-      content="Open, read and edit UAD 2.6 and UAD 3.6 appraisal XML in your browser. Free and open source."
+      content="Make Chrome your default app for UAD .xml files and open appraisals with a double-click. Free Chrome extension, MIT license."
     />
     <meta name="twitter:image" content="https://spuds0588.github.io/uad-viewer/screenshots/site-report-light.png" />
 
@@ -48,13 +48,16 @@
             "browserRequirements": "Requires Google Chrome 110 or later",
             "url": "https://spuds0588.github.io/uad-viewer/",
             "downloadUrl": "https://github.com/Spuds0588/uad-viewer",
-            "softwareVersion": "1.2.0",
+            "softwareVersion": "1.0.0",
             "license": "https://opensource.org/license/mit",
             "isAccessibleForFree": true,
-            "description": "A free Chrome extension that opens, reads and edits UAD 2.6 and UAD 3.6 appraisal XML files, shows embedded photos and documents, and saves back to UAD 2.6 or UAD 3.6.",
+            "description": "A free Chrome extension that opens, reads and edits UAD 2.6 and UAD 3.6 appraisal XML files. Set Chrome as the default app for .xml files to open a report with a double-click, or click the toolbar icon and drop a file in.",
             "featureList": [
+              "Open a UAD report with a double-click when Chrome is the default .xml app",
+              "Click the toolbar icon and drop a file in",
               "Open UAD 2.6 and UAD 3.6 appraisal XML files",
               "Edit every mapped field and keep unmapped fields",
+              "Compare two files and list every mapped field that differs",
               "View Base64 photos and documents",
               "Save as UAD 2.6 or UAD 3.6 in one click",
               "Export the report as a PDF",
@@ -92,6 +95,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Yes. UAD Viewer is free and open source under the MIT license."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I compare two versions of a report?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. With a report open, click Compare and drop a second UAD file. The viewer lists every mapped field whose value is different, with both values side by side."
                 }
               },
               {
@@ -136,12 +147,20 @@
               },
               {
                 "@type": "Question",
-                "name": "How do I open a .xml appraisal file in Chrome?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Turn on Allow access to file URLs for the extension. Set Chrome as the default app for .xml files. A double-click then opens the file in UAD Viewer. You can also drag the file onto the viewer page."
-                }
-              },
+                                  "name": "How do I open a .xml appraisal file in Chrome?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Make Chrome the default app for .xml files and turn on Allow access to file URLs for the extension. Then double-click any UAD file. Chrome opens the report in UAD Viewer."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Do I have to set Chrome as my default app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "No. It is the fastest way, and the one we recommend. You can also click the UAD Viewer icon in the toolbar and drag a file onto the page."
+                  }
+                },
               {
                 "@type": "Question",
                 "name": "Are the 1004, 1073, 1025 and 1004D forms supported?",
@@ -165,6 +184,7 @@
         <span>UAD Viewer</span>
       </a>
       <nav aria-label="Main">
+        <a href="#open">Open files</a>
         <a href="#features">Features</a>
         <a href="#install">Install</a>
         <a href="#formats">Formats</a>
@@ -177,14 +197,15 @@
       <section class="hero">
         <div class="hero-text">
           <p class="eyebrow">Free Chrome extension for appraisers and AMC reviewers</p>
-          <h1>Open and edit UAD appraisal files in your browser</h1>
+          <h1>Open any UAD appraisal with a double-click</h1>
           <p class="lead">
-            UAD Viewer reads UAD 2.6 and UAD 3.6 appraisal XML, shows every field in report order, and saves back to
-            either format in one click. No install of appraisal software. No upload.
+            Make Chrome the default app for <code>.xml</code> files once, and every UAD 2.6 or 3.6 appraisal opens in
+            the viewer with a double-click. You can also click the toolbar icon and drop a file in. Edit any field, see
+            embedded photos, and save back to either format.
           </p>
           <div class="cta-row">
-            <a class="btn primary big" href="viewer.html">Try the viewer</a>
-            <a class="btn secondary big" href="https://github.com/Spuds0588/uad-viewer">Get it on GitHub</a>
+            <a class="btn primary big" href="#install">Install for Chrome</a>
+            <a class="btn secondary big" href="viewer.html">Try the viewer</a>
           </div>
           <p class="hero-note">Free and open source · MIT license · Files stay on your computer</p>
         </div>
@@ -197,6 +218,44 @@
             loading="eager"
           />
         </figure>
+      </section>
+
+      <section id="open" class="section">
+        <h2>Two ways to open a file</h2>
+        <p class="section-lead">
+          The first way is the one we recommend. Set it up once, and every UAD file opens with a double-click.
+        </p>
+        <div class="ways">
+          <article class="way">
+            <span class="way-num">1</span>
+            <h3>Double-click the file <span class="tag">usual way</span></h3>
+            <p>
+              UAD 2.6 and 3.6 files are XML. Make Chrome the default app for <code>.xml</code> files, then double-click
+              any appraisal. Chrome opens the report in UAD Viewer.
+            </p>
+            <p class="way-note">
+              Windows: <a href="ms-settings:defaultapps">open Default apps</a> and set .xml to Google Chrome, or
+              right-click the file, Open with, Choose another app, Google Chrome, Always. macOS: right-click, Get Info,
+              Open with, Google Chrome, Change All. Linux: pick Chrome as the default XML app in the file manager, or
+              open <a href="systemsettings://kcm_filetypes">File associations</a> in KDE Plasma.
+            </p>
+          </article>
+          <article class="way">
+            <span class="way-num">2</span>
+            <h3>Click the icon, then drop the file in</h3>
+            <p>
+              Pin UAD Viewer to the toolbar and click the icon. Drag a <code>.xml</code> file onto the page, or click
+              the drop zone and pick one.
+            </p>
+            <p class="way-note">
+              Use this when you do not want Chrome to open every XML file, or when the viewer is already open.
+            </p>
+          </article>
+        </div>
+        <p class="note">
+          The double-click way also needs <strong>Allow access to file URLs</strong> for the extension. Both settings
+          are in the install steps, and the welcome page repeats them.
+        </p>
       </section>
 
       <section id="features" class="section">
@@ -220,6 +279,10 @@
           <article class="card">
             <h3>See embedded photos</h3>
             <p>Base64 images and documents show as thumbnails. View, open or save each file, or save all of them.</p>
+          </article>
+          <article class="card">
+            <h3>Compare two files</h3>
+            <p>Open a report, click Compare, and drop a second file. The viewer lists each mapped field where the value differs, side by side.</p>
           </article>
           <article class="card">
             <h3>Export a PDF report</h3>
@@ -281,15 +344,20 @@
               <h3>Allow local files</h3>
               <p>
                 On the extension card, open <strong>Details</strong> and turn on
-                <strong>Allow access to file URLs</strong>. The welcome page shows the same steps.
+                <strong>Allow access to file URLs</strong>. The double-click in the last step needs this.
               </p>
             </li>
             <li>
               <h3>Make Chrome the default for .xml</h3>
               <p>
-                Windows: right-click a file, Open with, Choose another app, Google Chrome, Always. macOS: right-click,
-                Get Info, Open with, Google Chrome, Change All. Linux: pick Chrome in the file manager's default app
-                settings.
+                This is the usual way to open a report. Windows: open <a href="ms-settings:defaultapps">Default apps</a>
+                and set .xml to Google Chrome, or right-click a file, Open with, Choose another app, Google Chrome,
+                Always. macOS: right-click, Get Info, Open with, Google Chrome, Change All. Linux: open
+                <a href="systemsettings://kcm_filetypes">File associations</a> in KDE Plasma, or pick Chrome in the file
+                manager's default app settings.
+              </p>
+              <p>
+                Then double-click any UAD .xml file. To use the toolbar instead, click the icon and drag a file in.
               </p>
             </li>
           </ol>
@@ -298,7 +366,7 @@
               src="screenshots/site-welcome.png"
               alt="UAD Viewer welcome page with steps to allow file access and set Chrome as the default XML app"
               width="1100"
-              height="860"
+              height="1100"
               loading="lazy"
             />
             <figcaption>The page that opens after install</figcaption>
@@ -376,6 +444,13 @@
             <dd>Yes. UAD Viewer is free and open source under the MIT license.</dd>
           </div>
           <div>
+            <dt>Can I compare two versions of a report?</dt>
+            <dd>
+              Yes. With a report open, click Compare and drop a second UAD file. The viewer lists every mapped field
+              whose value is different, with both values side by side. Photos and unmapped fields are not compared.
+            </dd>
+          </div>
+          <div>
             <dt>Does UAD Viewer upload my appraisal?</dt>
             <dd>
               No. The XML file is read in the browser tab. The extension has no network code and sends nothing to a
@@ -407,8 +482,15 @@
           <div>
             <dt>How do I open a .xml appraisal file in Chrome?</dt>
             <dd>
-              Turn on Allow access to file URLs for the extension. Set Chrome as the default app for .xml files. A
-              double-click then opens the file in UAD Viewer. You can also drag the file onto the viewer page.
+              Make Chrome the default app for .xml files and turn on Allow access to file URLs for the extension. Then
+              double-click any UAD file. Chrome opens the report in UAD Viewer.
+            </dd>
+          </div>
+          <div>
+            <dt>Do I have to set Chrome as my default app?</dt>
+            <dd>
+              No. It is the fastest way, and the one we recommend. You can also click the UAD Viewer icon in the
+              toolbar and drag a file onto the page.
             </dd>
           </div>
           <div>

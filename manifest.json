@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "UAD Viewer",
-  "version": "1.2.0",
-  "description": "Open, read and edit UAD 2.6 and UAD 3.6 appraisal XML files. Opens local .xml files in a fast viewer.",
+  "version": "1.0.0",
+  "description": "Open UAD 2.6 and 3.6 appraisal XML. Make Chrome your default .xml app, or click the icon and drop a file in.",
   "minimum_chrome_version": "110",
   "permissions": ["tabs", "webNavigation"],
   "host_permissions": ["file://*/*"],

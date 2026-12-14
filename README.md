@@ -6,16 +6,36 @@ UAD 3.6 in one click.
 
 Free and open source under the MIT license. Files are read in the browser tab and never uploaded.
 
+## Open a UAD file
+
+UAD 2.6 and 3.6 files are XML. There are two ways to open one in the viewer.
+
+**1. Double-click the file.** This is the usual way. Make Chrome the default app for `.xml` files once, then a
+double-click on any UAD file opens the report in UAD Viewer.
+
+Settings shortcuts:
+
+- Windows: <ms-settings:defaultapps>
+- Linux (KDE Plasma): <systemsettings://kcm_filetypes>
+- macOS: no settings link. Right-click the file, Get Info, Open with, Google Chrome, Change All.
+- Chrome: `chrome://extensions/?id=` plus the extension ID opens the UAD Viewer settings.
+
+**2. Click the extension icon and drop the file in.** Pin UAD Viewer to the toolbar, click the icon, then drag a
+`.xml` file onto the page, or click the drop zone and pick one. Use this when you do not want Chrome to open every
+XML file.
+
 ## Features
 
+- Opens with a double-click when Chrome is the default app for `.xml` files.
+- Click the toolbar icon to open the viewer, then drop a file in.
 - Open UAD 3.6, UAD 2.6 and MISMO 3.3–3.5 appraisal XML.
 - Ten numbered sections in report order, with a field search.
 - Edit mapped fields. Unmapped fields are kept and written back on save.
 - View, open and save embedded photos and documents (Base64).
 - One-click save as UAD 3.6 or UAD 2.6. Ctrl+S saves in the open file's format.
+- Compare two files: with a report open, click Compare, drop a second file, and see every mapped field that differs.
 - Export the report as a PDF through the Chrome print dialog.
 - Dark mode that follows the system theme, with a manual switch.
-- Catches local `.xml` files when Chrome is the default app for them.
 
 ## Install
 
@@ -24,14 +44,14 @@ The Chrome Web Store listing is not live yet. Load the unpacked extension:
 1. Download this repository (Code → Download ZIP) and unpack it, or run `git clone`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and pick the project folder.
-4. On the extension card, open **Details** and turn on **Allow access to file URLs**.
-5. Optional: set Chrome as the default app for `.xml` files, so a double-click opens the viewer.
+4. On the extension card, open **Details** and turn on **Allow access to file URLs**. The double-click way needs this.
+5. Make Chrome the default app for `.xml` files, so a double-click opens the viewer.
 
-The welcome page that opens after install repeats steps 4 and 5 for each operating system.
+The welcome page that opens after install repeats steps 4 and 5 for Windows, macOS and Linux.
 
 ## Use
 
-Open `viewer.html` from the toolbar button, drag a `.xml` file onto the page, or click the drop zone to pick one.
+Double-click a UAD `.xml` file, or click the toolbar icon and drag a file onto the page.
 Edits stay in memory until you press **Save UAD 3.6** or **Save UAD 2.6**.
 
 A sample output is in [`screenshots/demo-report.pdf`](screenshots/demo-report.pdf).
@@ -41,7 +61,7 @@ A sample output is in [`screenshots/demo-report.pdf`](screenshots/demo-report.pd
 | File | Purpose |
 | --- | --- |
 | `manifest.json` | MV3 manifest, permissions and icons |
-| `background.js` | Opens the viewer and catches local `.xml` navigation |
+| `background.js` | Moves a local `.xml` file into the viewer, and opens the viewer from the toolbar |
 | `viewer.html`, `viewer.css`, `app.js` | The report viewer |
 | `fields.js` | Section and field map for the canonical UAD record |
 | `welcome.html`, `welcome.css`, `welcome.js` | First-run setup page |

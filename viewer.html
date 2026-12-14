@@ -55,6 +55,7 @@
           </select>
         </label>
         <button id="openBtn" type="button" class="btn ghost">Open file</button>
+        <button id="compareBtn" type="button" class="btn ghost">Compare</button>
         <span class="divider" aria-hidden="true"></span>
         <button id="pdfBtn" type="button" class="btn secondary">Save PDF</button>
         <span class="divider" aria-hidden="true"></span>
@@ -82,6 +83,10 @@
           <span>Chrome cannot read local files.</span>
           <button id="settingsBtn" type="button" class="btn secondary small">Allow local files</button>
         </section>
+        <p class="start-hint">
+          Usual way: make Chrome the default app for <code>.xml</code> files, then double-click any UAD report.
+          <a href="welcome.html">Set it up</a>
+        </p>
       </section>
 
       <div id="workspace" class="workspace" hidden>
@@ -140,19 +145,22 @@
           <button id="helpClose" type="button" class="btn ghost small">Close</button>
         </div>
         <div class="modal-body help-body">
-          <h3>Open a file</h3>
-          <p>Click the big drop zone, or drag a .xml file onto the page.</p>
-
-          <h3>Open files by double-click</h3>
-          <p>Set Chrome as the default app for .xml files. Then double-click a file.</p>
+          <h3>Open by double-click</h3>
+          <p>Make Chrome the default app for .xml files. Then double-click any UAD file.</p>
           <ul>
-            <li><strong>Windows</strong> Right-click the file → Open with → Choose another app → Google Chrome → Always.</li>
+            <li><strong>Windows</strong> Right-click the file → Open with → Choose another app → Google Chrome → Always. Or <a href="ms-settings:defaultapps">open Default apps</a>.</li>
             <li><strong>macOS</strong> Right-click the file → Get Info → Open with → Google Chrome → Change All.</li>
-            <li><strong>Linux</strong> Set Google Chrome as the default XML app in your file manager.</li>
+            <li><strong>Linux</strong> Set Google Chrome as the default XML app in your file manager. KDE: <a href="systemsettings://kcm_filetypes">open File associations</a>.</li>
           </ul>
+
+          <h3>Or click the icon and drop a file</h3>
+          <p>Click the UAD Viewer icon, then drag a .xml file onto the page, or click the drop zone to pick one.</p>
 
           <h3>Allow local files</h3>
           <p>If Chrome cannot read a file, open the extension settings and turn on Allow access to file URLs.</p>
+
+          <h3>Compare two files</h3>
+          <p>With a report open, click Compare. Drop a second UAD file and the viewer lists every mapped field whose value is different.</p>
 
           <h3>Edit and save</h3>
           <p>Edit any field. Fields the viewer does not map are kept. Save UAD 2.6 or Save UAD 3.6 writes a new file. Ctrl+S saves in the format of the open file.</p>
@@ -166,6 +174,36 @@
           <h3>Privacy</h3>
           <p>Files stay in this tab. Nothing is uploaded.</p>
           <p class="small">Not affiliated with Fannie Mae, Freddie Mac or MISMO.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="comparePanel" class="modal" hidden>
+      <div class="modal-panel compare-panel" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+        <div class="modal-head">
+          <h2 id="compareTitle">Compare with another file</h2>
+          <button id="compareClose" type="button" class="btn ghost small">Close</button>
+        </div>
+        <div class="modal-body compare-body">
+          <div id="comparePicker" class="compare-picker">
+            <button id="compareDrop" class="compare-drop" type="button">
+              <span class="compare-drop-title">Drop the second UAD file here</span>
+              <span class="compare-drop-sub">or click to choose a file</span>
+            </button>
+            <input id="compareInput" type="file" accept=".xml,text/xml,application/xml" hidden />
+            <p class="compare-note">The open report stays as it is. Files stay on this computer.</p>
+          </div>
+          <div id="compareResult" class="compare-result" hidden>
+            <div class="compare-summary">
+              <div>
+                <strong id="compareFile" class="compare-file"></strong>
+                <p id="compareCount" class="compare-count"></p>
+              </div>
+              <button id="compareAgain" type="button" class="btn secondary small">Choose another file</button>
+            </div>
+            <p id="compareEmpty" class="empty" hidden></p>
+            <div id="compareList" class="compare-list"></div>
+          </div>
         </div>
       </div>
     </div>

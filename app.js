@@ -45,6 +45,18 @@ const els = {
   helpBtn: document.getElementById('helpBtn'),
   helpPanel: document.getElementById('helpPanel'),
   helpClose: document.getElementById('helpClose'),
+  compareBtn: document.getElementById('compareBtn'),
+  comparePanel: document.getElementById('comparePanel'),
+  compareClose: document.getElementById('compareClose'),
+  comparePicker: document.getElementById('comparePicker'),
+  compareDrop: document.getElementById('compareDrop'),
+  compareInput: document.getElementById('compareInput'),
+  compareResult: document.getElementById('compareResult'),
+  compareFile: document.getElementById('compareFile'),
+  compareCount: document.getElementById('compareCount'),
+  compareEmpty: document.getElementById('compareEmpty'),
+  compareList: document.getElementById('compareList'),
+  compareAgain: document.getElementById('compareAgain'),
   toast: document.getElementById('toast')
 };
 
@@ -76,6 +88,8 @@ const FORMAT_LABELS = {
   '3.5': 'MISMO 3.5',
   '3.6': 'UAD 3.6'
 };
+
+const NOT_UAD = 'Could not read this file as a UAD appraisal. Open a UAD 2.6 or 3.6 .xml file.';
 
 const MIME_EXTENSIONS = {
   'image/png': 'png',
@@ -111,6 +125,18 @@ function init() {
   });
   els.dropzone.addEventListener('click', () => els.fileInput.click());
   els.openBtn.addEventListener('click', () => els.fileInput.click());
+  els.compareBtn.addEventListener('click', openCompare);
+  els.compareClose.addEventListener('click', closeCompare);
+  els.compareAgain.addEventListener('click', resetCompare);
+  els.compareDrop.addEventListener('click', () => els.compareInput.click());
+  els.compareInput.addEventListener('change', () => {
+    const file = els.compareInput.files && els.compareInput.files[0];
+    if (file) compareWith(file);
+    els.compareInput.value = '';
+  });
+  els.comparePanel.addEventListener('click', (event) => {
+    if (event.target === els.comparePanel) closeCompare();
+  });
   els.save26.addEventListener('click', () => save('2.6'));
   els.save36.addEventListener('click', () => save('3.6'));
   els.pdfBtn.addEventListener('click', printReport);
@@ -155,6 +181,7 @@ function init() {
     }
     if (event.key === 'Escape' && !els.modal.hidden) closeModal();
     if (event.key === 'Escape' && !els.helpPanel.hidden) els.helpPanel.hidden = true;
+    if (event.key === 'Escape' && !els.comparePanel.hidden) closeCompare();
   });
 
   window.addEventListener('beforeunload', (event) => {
@@ -293,9 +320,14 @@ function openText(xml, fileName, fileUrl = '') {
   try {
     parsed = UadJS.parseUad(xml, { silent: true });
   } catch (error) {
-    const message = `Could not open this file. ${error.message}`;
-    setStatus(message, true);
-    if (!els.workspace.hidden) showReportCard({ title: 'Could not open file', message, isError: true });
+    console.warn('UAD parse failed:', error);
+    showOpenError(NOT_UAD, fileName);
+    return;
+  }
+  // Chrome sends every local .xml file here when it is the default app for
+  // them, so a file that is not UAD must get a clear message.
+  if (!parsed || !parsed.data) {
+    showOpenError(NOT_UAD, fileName);
     return;
   }
 
@@ -354,6 +386,11 @@ function nameFromUrl(url) {
 function setStatus(message, isError = false) {
   els.startStatus.textContent = message;
   els.startStatus.classList.toggle('is-error', Boolean(isError));
+}
+
+function showOpenError(message, fileName) {
+  setStatus(message, true);
+  if (!els.workspace.hidden) showReportCard({ title: `Could not open ${fileName}`, message, isError: true });
 }
 
 function openExtensionSettings() {
@@ -826,6 +863,189 @@ function saveAttachment(index) {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Compare                                                                    */
+/* -------------------------------------------------------------------------- */
+
+function openCompare() {
+  if (!state.data) return;
+  els.comparePanel.hidden = false;
+  resetCompare();
+  els.compareClose.focus();
+}
+
+function closeCompare() {
+  els.comparePanel.hidden = true;
+  resetCompare();
+}
+
+function resetCompare() {
+  els.comparePicker.hidden = false;
+  els.compareResult.hidden = true;
+  els.compareFile.textContent = '';
+  els.compareCount.textContent = '';
+  els.compareEmpty.hidden = true;
+  els.compareList.replaceChildren();
+}
+
+async function compareWith(file) {
+  let parsed = null;
+  try {
+    parsed = UadJS.parseUad(await file.text(), { silent: true });
+  } catch {
+    parsed = null;
+  }
+  if (!parsed || !parsed.data) {
+    showToast(`${file.name} is not a UAD appraisal.`);
+    return;
+  }
+  renderCompare(file.name, diffRecords(state.data, parsed.data), parsed.sourceFormat);
+}
+
+function compareValue(record, path) {
+  const raw = getAt(record, path);
+  if (raw === null || raw === undefined) return '';
+  if (Array.isArray(raw)) return raw.filter((value) => value !== null && value !== undefined && value !== '').join(', ');
+  if (typeof raw === 'boolean') return raw ? 'Yes' : 'No';
+  return String(raw).trim();
+}
+
+/** Flat list of mapped fields and their values, in report order. */
+function collectFields(record) {
+  const rows = [];
+  for (const section of SECTIONS) {
+    if (section.custom || section.id === 'unmapped') continue;
+
+    for (const group of section.groups || []) {
+      for (const field of group.fields) {
+        rows.push({
+          sectionId: section.id,
+          sectionTitle: section.title,
+          label: group.title && group.title !== section.title ? `${group.title} · ${field.label}` : field.label,
+          path: field.path,
+          value: compareValue(record, field.path)
+        });
+      }
+    }
+
+    for (const id of section.repeats || []) {
+      const definition = REPEATS[id];
+      if (!definition) continue;
+      const items = getAt(record, definition.base);
+      if (!Array.isArray(items)) continue;
+
+      items.forEach((item, index) => {
+        const name = definition.itemTitle(item, index);
+        const add = (field, path) =>
+          rows.push({
+            sectionId: section.id,
+            sectionTitle: section.title,
+            label: `${name} · ${field.label}`,
+            path,
+            value: compareValue(record, path)
+          });
+
+        for (const field of definition.fields || []) add(field, `${definition.base}.${index}.${field.key}`);
+        for (const group of definition.groups || []) {
+          for (const field of group.fields) add(field, `${definition.base}.${index}.${field.key}`);
+        }
+        if (definition.defects) {
+          const defects = getAt(record, `${definition.base}.${index}.defects`);
+          if (!Array.isArray(defects)) return;
+          defects.forEach((defect, defectIndex) => {
+            for (const field of definition.defects.fields) {
+              rows.push({
+                sectionId: section.id,
+                sectionTitle: section.title,
+                label: `${name} · Defect ${defectIndex + 1} · ${field.label}`,
+                path: `${definition.base}.${index}.defects.${defectIndex}.${field.key}`,
+                value: compareValue(record, `${definition.base}.${index}.defects.${defectIndex}.${field.key}`)
+              });
+            }
+          });
+        }
+      });
+    }
+  }
+  return rows;
+}
+
+/** Fields whose value differs, plus fields only the other file has. */
+function diffRecords(current, other) {
+  const mine = collectFields(current);
+  const theirs = new Map(collectFields(other).map((row) => [row.path, row]));
+  const differences = [];
+
+  for (const row of mine) {
+    const match = theirs.get(row.path);
+    theirs.delete(row.path);
+    const otherValue = match ? match.value : '';
+    if (row.value !== otherValue) differences.push({ ...row, otherValue });
+  }
+
+  for (const row of theirs.values()) {
+    if (!row.value) continue;
+    differences.push({ ...row, value: '', otherValue: row.value });
+  }
+
+  return differences;
+}
+
+function renderCompare(fileName, differences, format) {
+  els.comparePicker.hidden = true;
+  els.compareResult.hidden = false;
+  els.compareFile.textContent = fileName;
+
+  const kind = FORMAT_LABELS[format] || format || '';
+  const count = differences.length;
+  const parts = [kind, count ? `${count} field${count === 1 ? '' : 's'} differ` : 'no differences in the mapped fields'];
+  els.compareCount.textContent = parts.filter(Boolean).join(' · ');
+  els.compareEmpty.hidden = count > 0;
+  els.compareEmpty.textContent = 'The two files match on every mapped field.';
+  els.compareList.replaceChildren();
+  if (!count) return;
+
+  const sections = new Map();
+  for (const item of differences) {
+    if (!sections.has(item.sectionId)) sections.set(item.sectionId, { title: item.sectionTitle, items: [] });
+    sections.get(item.sectionId).items.push(item);
+  }
+
+  for (const section of sections.values()) {
+    const box = el('section', { class: 'compare-section' });
+    const head = el('h3');
+    head.append(el('span', { text: section.title }));
+    head.append(el('span', { class: 'count-pill', text: String(section.items.length) }));
+    box.append(head);
+    for (const item of section.items) box.append(compareRow(item));
+    els.compareList.append(box);
+  }
+
+  els.compareList.append(
+    el('p', {
+      class: 'compare-foot',
+      text: 'Mapped fields only. Unmapped fields and embedded documents are not compared.'
+    })
+  );
+}
+
+function compareRow(item) {
+  const row = el('div', { class: 'compare-row' });
+  row.append(el('div', { class: 'compare-label', text: item.label }));
+  const values = el('div', { class: 'compare-values' });
+  values.append(compareCell('This file', item.value, 'is-this'));
+  values.append(compareCell('Other file', item.otherValue, 'is-other'));
+  row.append(values);
+  return row;
+}
+
+function compareCell(tag, value, className) {
+  const cell = el('div', { class: `compare-value ${className}` });
+  cell.append(el('span', { class: 'compare-tag', text: tag }));
+  cell.append(el('span', { class: value ? 'compare-text' : 'compare-text is-empty', text: value || 'Empty' }));
+  return cell;
+}
+
+/* -------------------------------------------------------------------------- */
 /* Editing                                                                    */
 /* -------------------------------------------------------------------------- */
 
@@ -1178,6 +1398,10 @@ function onDragEnter(event) {
   if (!hasFiles(event)) return;
   event.preventDefault();
   dragDepth += 1;
+  if (!els.comparePanel.hidden) {
+    els.compareDrop.classList.add('is-dragging');
+    return;
+  }
   els.dropzone.classList.add('is-dragging');
   // The start screen already is the drop target. Dim the page only over a report.
   els.dropOverlay.hidden = !state.data;
@@ -1187,6 +1411,7 @@ function onDragLeave() {
   dragDepth = Math.max(0, dragDepth - 1);
   if (dragDepth === 0) {
     els.dropzone.classList.remove('is-dragging');
+    els.compareDrop.classList.remove('is-dragging');
     els.dropOverlay.hidden = true;
   }
 }
@@ -1195,9 +1420,13 @@ function onDrop(event) {
   event.preventDefault();
   dragDepth = 0;
   els.dropzone.classList.remove('is-dragging');
+  els.compareDrop.classList.remove('is-dragging');
   els.dropOverlay.hidden = true;
   const file = event.dataTransfer?.files?.[0];
-  if (file) openFile(file);
+  if (!file) return;
+  // A drop over the compare panel is the second file, not a new report.
+  if (!els.comparePanel.hidden) compareWith(file);
+  else openFile(file);
 }
 
 /* -------------------------------------------------------------------------- */

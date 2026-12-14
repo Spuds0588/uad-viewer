@@ -347,6 +347,20 @@ main {
   display: none;
 }
 
+.start-hint {
+  max-width: 62ch;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+
+.start-hint a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .dropzone {
   display: flex;
   flex-direction: column;
@@ -1219,6 +1233,171 @@ textarea.control-input {
   display: none;
 }
 
+/* Compare ------------------------------------------------------------------ */
+
+.compare-panel {
+  width: min(960px, 100%);
+}
+
+.compare-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.compare-picker {
+  padding: 22px;
+}
+
+.compare-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 190px;
+  padding: 24px;
+  border: 2px dashed var(--line-strong);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.compare-drop:hover,
+.compare-drop.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.compare-drop-title {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.compare-drop-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.compare-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.compare-result {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.compare-result[hidden] {
+  display: none;
+}
+
+.compare-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.compare-file {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.compare-count {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.compare-list {
+  padding: 0 16px 16px;
+  overflow: auto;
+}
+
+.compare-list .empty {
+  margin: 14px 0;
+}
+
+.compare-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 4px;
+  font-size: 13px;
+}
+
+.compare-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.compare-section h3 + .compare-row {
+  border-top: 0;
+}
+
+.compare-label {
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.compare-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.compare-value {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field-bg);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.compare-value.is-other {
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+}
+
+.compare-tag {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.compare-text.is-empty {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.compare-foot {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
 /* Overlay ------------------------------------------------------------------ */
 
 .drop-overlay {
@@ -1369,6 +1548,14 @@ textarea.control-input {
 
   .attachment-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compare-summary {
+    flex-direction: column;
   }
 
   .rail-foot {

@@ -1,9 +1,11 @@
 // UAD Viewer background worker.
 //
-// Two jobs:
-//   1. Open the viewer when the toolbar button is used.
-//   2. Catch a local .xml navigation and move it to the viewer, the same way
-//      CSV QuickView does. Chrome must have "Allow access to file URLs" on.
+// The usual way to open a file is to make Chrome the default app for .xml
+// files. Chrome then navigates to the file, and this worker moves that
+// navigation into the viewer. Chrome must have "Allow access to file URLs" on.
+//
+// The other way is the toolbar button: it opens the viewer, and the user drops
+// a file on the page.
 
 const VIEWER = 'viewer.html';
 const WELCOME = 'welcome.html';
