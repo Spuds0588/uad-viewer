@@ -146,9 +146,7 @@ UAD Viewer opens, reads, edits, saves and compares UAD appraisal XML files that 
 
 ### Permission justification: `tabs`
 
-```
-The toolbar button opens the viewer in a new tab. When Chrome opens a local .xml file as plain text, the worker moves that tab to the viewer page so the user sees the report instead. No other tab is opened or read.
-```
+Not requested. Version 1.0.1 removed `tabs` from the manifest, because no code reads tab details. The dashboard no longer asks for this justification.
 
 ### Permission justification: `webNavigation`
 

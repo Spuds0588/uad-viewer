@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "UAD Viewer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Open UAD 2.6 and 3.6 appraisal XML. Make Chrome your default .xml app, or click the icon and drop a file in.",
   "minimum_chrome_version": "110",
-  "permissions": ["tabs", "webNavigation"],
+  "permissions": ["webNavigation"],
   "host_permissions": ["file://*/*"],
   "background": {
     "service_worker": "background.js"
