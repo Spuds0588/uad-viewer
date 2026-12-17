@@ -397,6 +397,11 @@ main {
 
 /* Install ------------------------------------------------------------------ */
 
+.install-alt {
+  margin-top: 34px;
+  font-size: 18px;
+}
+
 .install-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

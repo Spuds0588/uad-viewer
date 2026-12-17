@@ -39,15 +39,22 @@ XML file.
 
 ## Install
 
-The Chrome Web Store listing is not live yet. Load the unpacked extension:
+Install it from the Chrome Web Store:
+<https://chromewebstore.google.com/detail/uad-viewer/hlkioglfgemodcjiaakdncohpeokkfck>
+
+1. Click **Add to Chrome**.
+2. Open the extension's **Details** page and turn on **Allow access to file URLs**. The double-click way needs this.
+3. Make Chrome the default app for `.xml` files, so a double-click opens the viewer.
+
+The welcome page that opens after install repeats steps 2 and 3 for Windows, macOS and Linux.
+
+You can also load the unpacked extension from this repository:
 
 1. Download this repository (Code → Download ZIP) and unpack it, or run `git clone`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and pick the `extension` folder inside the project folder. That folder holds `manifest.json`.
-4. On the extension card, open **Details** and turn on **Allow access to file URLs**. The double-click way needs this.
+4. On the extension card, open **Details** and turn on **Allow access to file URLs**.
 5. Make Chrome the default app for `.xml` files, so a double-click opens the viewer.
-
-The welcome page that opens after install repeats steps 4 and 5 for Windows, macOS and Linux.
 
 ## Use
 
